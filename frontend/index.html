@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Manager</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Vault Workspace</p>
+          <h1>Password Manager</h1>
+          <p class="hero-copy">
+            Store, review, and update saved credentials from one lightweight dashboard.
+          </p>
+        </div>
+        <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+      </section>
+
+      <section class="layout">
+        <article class="panel">
+          <div class="section-header">
+            <h2 id="form-heading">Add Credential</h2>
+            <p>Keep your saved website logins organized in a single list.</p>
+          </div>
+
+          <form id="credential-form" class="credential-form">
+            <label>
+              <span>Website</span>
+              <input id="website" name="website" type="text" placeholder="example.com" />
+            </label>
+
+            <label>
+              <span>Username</span>
+              <input id="username" name="username" type="text" placeholder="you@example.com" />
+            </label>
+
+            <label>
+              <span>Password</span>
+              <input id="password" name="password" type="password" placeholder="Enter password" />
+            </label>
+
+            <div class="form-actions">
+              <button id="submit-button" class="primary-button" type="submit">Save Credential</button>
+              <button id="cancel-button" class="secondary-button" type="button" hidden>Cancel</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="section-header">
+            <h2>Saved Credentials</h2>
+            <p>Review your stored login records and update them when details change.</p>
+          </div>
+
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+          <div id="credential-list" class="credential-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

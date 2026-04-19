@@ -1,0 +1,219 @@
+:root {
+  --bg: #f3f4f8;
+  --panel: rgba(255, 255, 255, 0.9);
+  --ink: #1b2338;
+  --muted: #667085;
+  --line: #d7dceb;
+  --accent: #4f46e5;
+  --accent-dark: #372fa8;
+  --danger: #c91c45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.85), transparent 34%),
+    linear-gradient(180deg, #dfe4ff 0%, #eef1fb 42%, #f7f8fc 100%);
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+}
+
+.hero-copy,
+.section-header p {
+  margin-top: 8px;
+  max-width: 42rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(27, 35, 56, 0.08);
+}
+
+.credential-form,
+.credential-form label {
+  display: grid;
+  gap: 10px;
+}
+
+.credential-form {
+  margin-top: 20px;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.primary-button,
+.secondary-button,
+.inline-button {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary-button {
+  background: rgba(79, 70, 229, 0.12);
+  color: var(--accent-dark);
+}
+
+.inline-button {
+  background: #eef2ff;
+  color: var(--accent-dark);
+  font-size: 0.92rem;
+}
+
+.inline-button.danger {
+  background: rgba(201, 28, 69, 0.12);
+  color: var(--danger);
+}
+
+.feedback {
+  min-height: 24px;
+  margin-top: 18px;
+  color: var(--muted);
+}
+
+.credential-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.credential-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.credential-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.credential-website {
+  font-size: 1.06rem;
+  font-weight: 700;
+}
+
+.credential-meta {
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.credential-password {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f3f5fb;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  word-break: break-all;
+}
+
+.credential-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.empty-state {
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions,
+  .credential-actions,
+  .credential-card-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
